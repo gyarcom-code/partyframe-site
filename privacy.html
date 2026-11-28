@@ -16,34 +16,60 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Draft, last updated 28 November 2026. This describes the
-<strong>planned</strong> data flow of an app still in development; every
-sentence will be verified against the app before release.</p>
+<p class="updated">Draft, last updated 28 November 2026. The host part
+(sign-in, events, QR codes) describes the app as built; the guest part is
+still planned. Every sentence will be verified against the app before
+release.</p>
 
 <div class="lede">
   <p><strong>Photos go to the host's own Google Drive and nowhere else.</strong>
   PartyFrame's server never receives or stores a photo. It stores only what it
-  needs to let guests upload: the event and the host's encrypted Google token.</p>
+  needs to run events: the host's Google account ID, an encrypted Google
+  token, and each event's name, date and Drive folder.</p>
 </div>
 
-<h2>Hosts and Google Drive</h2>
+<h2>Signing in with Google (hosts)</h2>
 <p>The host signs in with Google and allows PartyFrame access only to files
-it creates in their Drive (the <code>drive.file</code> permission), not to the
-rest of their Drive. For each event the app creates a folder in the host's
-Drive. PartyFrame's server keeps the host's Google refresh token, encrypted,
-so that guests' uploads can be arranged while the host's phone is offline,
-and the host's Google account identifier, to link events to the host.</p>
+it creates in their Drive (the <code>drive.file</code> permission), not to
+the rest of their Drive. Google also shares the host's basic profile (Google
+account ID and email address) with the app.</p>
+<p>PartyFrame's server, which runs on Cloudflare, receives:</p>
+<ul>
+  <li>the host's <strong>Google account ID</strong>, stored to link the host to
+  their events;</li>
+  <li>a Google <strong>refresh token</strong>, stored encrypted, so the server
+  can create the event's Drive folder (and, later, arrange guests' uploads).
+  Short-lived Google access tokens are used within a single request and never
+  stored;</li>
+  <li>the host's <strong>email address</strong>, inside Google's sign-in token.
+  The server checks it and sends it back to the app; it does not store it.</li>
+</ul>
+<p>On the iPhone, the app keeps a sign-in session for the server and the
+host's email address in the iOS Keychain.</p>
 
 <h2>Events</h2>
-<p>For each event the server stores an event identifier (the value in the QR
-code), the event name, the ID of its Drive folder, and when it was created
-and ended.</p>
+<p>For each event the server stores a random event identifier (the value in
+the QR code), the event name and date the host enters, the ID of the event's
+Drive folder, and when it was created and ended. The app creates the folder
+in the host's Drive, named after the event.</p>
 
-<h2>Guests and their photos</h2>
-<p>A guest who scans the event's QR code takes photos in the app (or, on
-Android, in a web page). For each photo, the server asks Google for a
+<h2>QR codes and Photos</h2>
+<p>The QR code is generated on the iPhone. If the host taps Save to Photos,
+the app asks for permission to <em>add</em> to the photo library and saves
+only the QR image; it never reads the library. Sharing and printing use the
+standard iOS share sheet and AirPrint.</p>
+
+<h2>Disconnecting</h2>
+<p>Settings › Disconnect Google revokes the app's access at Google and deletes
+the host and all their events from PartyFrame's server. Folders and photos in
+the host's Drive are not touched. Signing out only removes the session from
+the iPhone.</p>
+
+<h2>Guests and their photos (planned)</h2>
+<p>A guest who scans the event's QR code will take photos in the app (or, on
+Android, in a web page). For each photo, the server will ask Google for a
 one-time upload address in the host's event folder, and the guest's phone
-uploads the photo directly to Google. The photo, and any name the guest
+will upload the photo directly to Google. The photo, and any name the guest
 chooses to add, end up in the host's Drive; PartyFrame does not keep them.
 Once uploaded, photos are subject to Google's privacy policy and the host's
 control.</p>
@@ -53,6 +79,7 @@ control.</p>
   <li>No analytics, no telemetry, no crash reporting services.</li>
   <li>No advertising, no advertising identifiers, no tracking of any kind.</li>
   <li>No copies of photos on PartyFrame's server.</li>
+  <li>No access to the rest of the host's Google Drive.</li>
 </ul>
 
 <h2>Children</h2>
