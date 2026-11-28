@@ -32,11 +32,13 @@ release.</p>
 <p>The host signs in with Google and allows PartyFrame access only to files
 it creates in their Drive (the <code>drive.file</code> permission), not to
 the rest of their Drive. Google also shares the host's basic profile (Google
-account ID and email address) with the app.</p>
+account ID, name, email address and profile picture) with the app; the app
+uses only the account ID and the email address.</p>
 <p>PartyFrame's server, which runs on Cloudflare, receives:</p>
 <ul>
   <li>the host's <strong>Google account ID</strong>, stored to link the host to
-  their events;</li>
+  their events, with the time of the first sign-in and whether Google access
+  needs to be reconnected;</li>
   <li>a Google <strong>refresh token</strong>, stored encrypted, so the server
   can create the event's Drive folder (and, later, arrange guests' uploads).
   Short-lived Google access tokens are used within a single request and never
@@ -45,13 +47,18 @@ account ID and email address) with the app.</p>
   The server checks it and sends it back to the app; it does not store it.</li>
 </ul>
 <p>On the iPhone, the app keeps a sign-in session for the server and the
-host's email address in the iOS Keychain.</p>
+host's email address in the iOS Keychain, and Google's sign-in library keeps
+the host's Google sign-in there too, until the host signs out.</p>
+<p>Like any website, the server's host, Cloudflare, records basic request logs
+(the address requested, the result and timing) for a limited time. PartyFrame
+does not log tokens, request contents or photos.</p>
 
 <h2>Events</h2>
 <p>For each event the server stores a random event identifier (the value in
 the QR code), the event name and date the host enters, the ID of the event's
-Drive folder, and when it was created and ended. The app creates the folder
-in the host's Drive, named after the event.</p>
+Drive folder, and when it was created and ended. PartyFrame's server creates
+the event's folder in the host's Drive, named after the event, using the
+permission the host gave at sign-in.</p>
 
 <h2>QR codes and Photos</h2>
 <p>The QR code is generated on the iPhone. If the host taps Save to Photos,
