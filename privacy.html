@@ -37,10 +37,11 @@ uses only the account ID and the email address.</p>
 <p>PartyFrame's server, which runs on Cloudflare, receives:</p>
 <ul>
   <li>the host's <strong>Google account ID</strong>, stored to link the host to
-  their events, with the time of the first sign-in and whether Google access
-  needs to be reconnected;</li>
+  their events, with the time of the first sign-in, whether Google access
+  needs to be reconnected, and when the host last disconnected Google;</li>
   <li>a Google <strong>refresh token</strong>, stored encrypted, so the server
   can create the event's Drive folder (and, later, arrange guests' uploads).
+  It is removed when the host disconnects Google or deletes the account.
   Short-lived Google access tokens are used within a single request and never
   stored;</li>
   <li>the host's <strong>email address</strong>, inside Google's sign-in token.
@@ -66,11 +67,27 @@ the app asks for permission to <em>add</em> to the photo library and saves
 only the QR image; it never reads the library. Sharing and printing use the
 standard iOS share sheet and AirPrint.</p>
 
-<h2>Disconnecting</h2>
-<p>Settings › Disconnect Google revokes the app's access at Google and deletes
-the host and all their events from PartyFrame's server. Folders and photos in
-the host's Drive are not touched. Signing out only removes the session from
-the iPhone.</p>
+<h2>Signing out</h2>
+<p>Settings › Sign Out removes the sign-in from the iPhone only. Nothing on
+PartyFrame's server or in Google Drive changes.</p>
+
+<h2>Disconnecting Google</h2>
+<p>Settings › Disconnect Google asks Google to revoke PartyFrame's access and
+deletes the stored Google refresh token from PartyFrame's server. Earlier
+sign-ins to PartyFrame's server stop working. The host's Google account ID
+and their events (name, date, Drive folder ID and QR code identifier) are
+kept, so signing in again with the same Google account brings the events
+and their QR codes back. While disconnected, PartyFrame can't reach the
+host's Drive. Folders and photos in Drive are not touched.</p>
+
+<h2>Deleting your account</h2>
+<p>Settings › Delete Account and All Data asks Google to revoke PartyFrame's
+access and permanently deletes the host and all their events from
+PartyFrame's server; the events' QR codes stop working. This can't be
+undone. Folders and photos in the host's Google Drive are not touched; the
+host can remove them in Google Drive. The database provider (Cloudflare)
+keeps a point-in-time recovery history of at most 30 days; after that,
+deleted data can't be recovered.</p>
 
 <h2>Guests and their photos (planned)</h2>
 <p>A guest who scans the event's QR code will take photos in the app (or, on
