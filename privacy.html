@@ -17,15 +17,16 @@
 
 <h1>Privacy Policy</h1>
 <p class="updated">Draft, last updated 29 November 2026. The host part
-(sign-in, events, QR codes) describes the app as built; the guest part is
-still planned. Every sentence will be verified against the app before
-release.</p>
+(sign-in, events, QR codes) and the guest part on iPhone describe the app as
+built; the Android guest web page is still planned. Every sentence will be
+verified against the app before release.</p>
 
 <div class="lede">
   <p><strong>Photos go to the host's own Google Drive and nowhere else.</strong>
   PartyFrame's server never receives or stores a photo. It stores only what it
   needs to run events: the host's Google account ID, an encrypted Google
-  token, and each event's name, date and Drive folder.</p>
+  token, each event's name, date and Drive folder, and a small record per
+  guest photo (no photo, no name).</p>
 </div>
 
 <h2>Signing in with Google (hosts)</h2>
@@ -40,7 +41,7 @@ uses only the account ID and the email address.</p>
   their events, with the time of the first sign-in, whether Google access
   needs to be reconnected, and when the host last disconnected Google;</li>
   <li>a Google <strong>refresh token</strong>, stored encrypted, so the server
-  can create the event's Drive folder (and, later, arrange guests' uploads).
+  can create the event's Drive folder and arrange guests' uploads into it.
   It is removed when the host disconnects Google or deletes the account.
   Short-lived Google access tokens are used within a single request and never
   stored;</li>
@@ -89,14 +90,49 @@ host can remove them in Google Drive. The database provider (Cloudflare)
 keeps a point-in-time recovery history of at most 30 days; after that,
 deleted data can't be recovered.</p>
 
-<h2>Guests and their photos (planned)</h2>
-<p>A guest who scans the event's QR code will take photos in the app (or, on
-Android, in a web page). For each photo, the server will ask Google for a
-one-time upload address in the host's event folder, and the guest's phone
-will upload the photo directly to Google. The photo, and any name the guest
-chooses to add, end up in the host's Drive; PartyFrame does not keep them.
-Once uploaded, photos are subject to Google's privacy policy and the host's
-control.</p>
+<h2>Guests and their photos</h2>
+<p>Guests don't sign in or create an account. A guest scans the event's QR
+code with the iPhone Camera, and the app opens that event. (A web page for
+Android guests is planned.)</p>
+<ul>
+  <li><strong>Camera.</strong> The app asks for camera access only to take
+  photos for the event. It doesn't use the microphone or the guest's
+  location.</li>
+  <li><strong>What is removed from each photo.</strong> Before a photo leaves
+  the iPhone, the app turns it into a JPEG (at most 4032 pixels on the long
+  side) and removes the location (GPS) and the device details (make, model,
+  lens, serial numbers, maker notes). Only the date and time the photo was
+  taken are kept.</li>
+  <li><strong>Where photos go.</strong> For each photo, PartyFrame's server
+  asks Google for a one-time upload address in the host's event folder, and
+  the guest's iPhone uploads the photo directly to Google. The photo never
+  passes through or is stored on PartyFrame's server. Until Google confirms
+  the upload, the photo waits in the app's storage on the guest's iPhone
+  (for example while offline); it is deleted there as soon as Google confirms
+  it.</li>
+  <li><strong>Guest name.</strong> A guest can enter a name. It is kept on
+  their iPhone (in the iOS Keychain) and sent with each photo only to name the
+  file in the host's Drive, as "date time — name.jpg". Without a name, the file
+  is named "Guest-" plus four characters derived from the random identifier
+  below. The server doesn't store the name.</li>
+  <li><strong>Random identifier.</strong> The app creates a random identifier
+  on the guest's iPhone and keeps it in the Keychain. It isn't linked to the
+  guest's identity or any account. The server stores only a one-way hash of
+  it, different for each event, so the same phone can't be matched across
+  events.</li>
+  <li><strong>Upload records.</strong> For each photo the server stores the
+  event it belongs to, a random upload ID chosen by the app, that hash, the
+  time, and whether Google confirmed the upload. These records let the host
+  see how many photos arrived and enforce limits against abuse (at most 300
+  photos per phone per event per day, and 5,000 per event per day). They are
+  deleted with the event when the host deletes their account. Daily counters
+  for the limits are deleted after two days. A short per-minute limit per IP
+  address is counted in memory by Cloudflare and not stored.</li>
+  <li><strong>After upload.</strong> Photos are in the host's Google Drive,
+  under the host's control and Google's privacy policy. A guest who wants a
+  photo removed should ask the host. After the host ends an event, or while
+  the host is disconnected from Google, the app can't add photos to it.</li>
+</ul>
 
 <h2>What the app never does</h2>
 <ul>
