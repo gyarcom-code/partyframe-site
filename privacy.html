@@ -17,8 +17,8 @@
 
 <h1>Privacy Policy</h1>
 <p class="updated">Draft, last updated 29 November 2026. The host part
-Everything below describes the iPhone app and its server as built (hosts
-and guests). A web page for Android guests is planned and will be added here.
+Everything below describes the iPhone app, its App Clip, the guest web page
+and the server as built.
 Every sentence will be verified against the app before release.</p>
 
 <div class="lede">
@@ -57,7 +57,8 @@ does not log tokens, request contents or photos.</p>
 
 <h2>Events</h2>
 <p>For each event the server stores a random event identifier (the value in
-the QR code), the event name and date the host enters, the ID of the event's
+the QR code), the event name and date the host enters, whether guests review
+photos before sending, the ID of the event's
 Drive folder, and when it was created and ended. PartyFrame's server creates
 the event's folder in the host's Drive, named after the event, using the
 permission the host gave at sign-in.</p>
@@ -92,8 +93,10 @@ deleted data can't be recovered.</p>
 
 <h2>Guests and their photos</h2>
 <p>Guests don't sign in or create an account. A guest scans the event's QR
-code with the iPhone Camera, and the app opens that event. (A web page for
-Android guests is planned.)</p>
+code, and the event opens in the app, in the App Clip (a small part of the app
+that iPhone runs without installing it), or in a web page in any phone's
+browser. What follows applies to all three; the differences are listed
+below.</p>
 <ul>
   <li><strong>Camera.</strong> The app asks for camera access only to take
   photos for the event. It doesn't use the microphone or the guest's
@@ -103,6 +106,10 @@ Android guests is planned.)</p>
   side) and removes the location (GPS) and the device details (make, model,
   lens, serial numbers, maker notes). Only the date and time the photo was
   taken are kept.</li>
+  <li><strong>Review before sending.</strong> The host chooses for each event
+  whether guests check photos first (on by default). If so, a photo stays on
+  the guest's phone until they tap Send; Delete removes it and nothing is
+  sent.</li>
   <li><strong>Where photos go.</strong> For each photo, PartyFrame's server
   asks Google for a one-time upload address in the host's event folder, and
   the guest's iPhone uploads the photo directly to Google. The photo never
@@ -143,6 +150,26 @@ Android guests is planned.)</p>
   under the host's control and Google's privacy policy. A guest who wants a
   photo removed should ask the host.</li>
 </ul>
+
+<h2>The App Clip</h2>
+<p>The App Clip does the same as the app's guest part. It keeps the name and
+the random identifier in the iOS Keychain and waiting photos in its own
+storage. It uploads only while it is open. It has no access to the photo
+library: <em>Save to my Photos</em> opens the iOS share sheet, where the guest
+saves the photos themselves.</p>
+
+<h2>The web page</h2>
+<p>The web page uses no cookies, no analytics and no code from other companies.
+It keeps on the phone, in the browser's storage for this site: the random
+identifier, the name and the chosen language (localStorage), and the photos
+waiting to be sent or reviewed with a count of sent photos (IndexedDB). A
+photo is deleted there as soon as it has been sent and reported to the server. The page
+re-creates each photo as a new JPEG before sending, which removes all embedded
+data, including location, device details and the original date; the date and
+time in the file name come from the browser. Photos that can't be sent can be
+downloaded or discarded. The browser uploads each photo directly to Google and
+doesn't send the event's link to Google. Clearing the browser's data for this
+site removes everything listed here.</p>
 
 <h2>Settings on the iPhone</h2>
 <p>The app's language and appearance choices (Settings › Language,
