@@ -17,9 +17,9 @@
 
 <h1>Privacy Policy</h1>
 <p class="updated">Draft, last updated 29 November 2026. The host part
-(sign-in, events, QR codes) and the guest part on iPhone describe the app as
-built; the Android guest web page is still planned. Every sentence will be
-verified against the app before release.</p>
+Everything below describes the iPhone app and its server as built (hosts
+and guests). A web page for Android guests is planned and will be added here.
+Every sentence will be verified against the app before release.</p>
 
 <div class="lede">
   <p><strong>Photos go to the host's own Google Drive and nowhere else.</strong>
@@ -63,7 +63,7 @@ the event's folder in the host's Drive, named after the event, using the
 permission the host gave at sign-in.</p>
 
 <h2>QR codes and Photos</h2>
-<p>The QR code is generated on the iPhone. If the host taps Save to Photos,
+<p>The QR code is generated on the iPhone. If the host taps Save QR Code to Photos,
 the app asks for permission to <em>add</em> to the photo library and saves
 only the QR image; it never reads the library. Sharing and printing use the
 standard iOS share sheet and AirPrint.</p>
@@ -122,17 +122,32 @@ Android guests is planned.)</p>
   events.</li>
   <li><strong>Upload records.</strong> For each photo the server stores the
   event it belongs to, a random upload ID chosen by the app, that hash, the
-  time, and whether Google confirmed the upload. These records let the host
+  time, the photo's size in bytes, and whether the upload was confirmed.
+  Before counting a photo, the server asks Google whether the uploaded file
+  exists in the event's folder, using only the file's ID, its folder and its
+  size — never the photo itself. The file ID is not stored. These records let the host
   see how many photos arrived and enforce limits against abuse (at most 300
   photos per phone per event per day, and 5,000 per event per day). They are
   deleted with the event when the host deletes their account. Daily counters
   for the limits are deleted after two days. A short per-minute limit per IP
   address is counted in memory by Cloudflare and not stored.</li>
+  <li><strong>Photos that can't be sent.</strong> After the host ends an
+  event, or while the host is disconnected from Google, the app can't add
+  photos to it. Photos still waiting on the guest's iPhone are never deleted
+  without asking: the app shows how many couldn't be sent and offers
+  <em>Save to my Photos</em> (into the guest's own photo library, with the
+  add-only permission) or <em>Discard</em>. Only then are they removed from
+  the app's storage. While the host is only disconnected, the app also keeps
+  trying to send them.</li>
   <li><strong>After upload.</strong> Photos are in the host's Google Drive,
   under the host's control and Google's privacy policy. A guest who wants a
-  photo removed should ask the host. After the host ends an event, or while
-  the host is disconnected from Google, the app can't add photos to it.</li>
+  photo removed should ask the host.</li>
 </ul>
+
+<h2>Settings on the iPhone</h2>
+<p>The app's language and appearance choices (Settings › Language,
+Settings › Appearance) are stored only on the iPhone and are never sent to
+the server.</p>
 
 <h2>What the app never does</h2>
 <ul>
