@@ -24,7 +24,9 @@ and the server as built.
 Every sentence will be verified against the app before release.</p>
 
 <div class="lede">
-  <p><strong>Photos go to the host's own Google Drive and nowhere else.</strong>
+  <p><strong>Photos go to the host's own Google Drive and nowhere else</strong>
+  (the optional event background can be viewed by anyone with its link, and so
+  can the photos while the host keeps the guest album open).
   PartyFrame's server never receives or stores a photo. It stores only what it
   needs to run events: the host's Google account ID, an encrypted Google
   token, each event's name, date and Drive folder, and a small record per
@@ -45,8 +47,9 @@ uses only the account ID and the email address.</p>
   <li>a Google <strong>refresh token</strong>, stored encrypted, so the server
   can create the event's Drive folder and arrange guests' uploads into it.
   It is removed when the host disconnects Google or deletes the account.
-  Short-lived Google access tokens are used within a single request and never
-  stored;</li>
+  Short-lived Google access tokens are kept only in the server's memory until
+  shortly before they expire, at most about an hour, and never written to
+  storage;</li>
   <li>the host's <strong>email address</strong>, inside Google's sign-in token.
   The server checks it and sends it back to the app; it does not store it.</li>
 </ul>
@@ -61,14 +64,48 @@ does not log tokens, request contents or photos.</p>
 <p>For each event the server stores a random event identifier (the value in
 the QR code), the event name and date the host enters, whether guests review
 photos before sending, the ID of the event's
-Drive folder, and when it was created and ended. PartyFrame's server creates
+Drive folder, the ID of the background image's file and a counter, whether the
+guest album is open with the ID of the permission that opens it, the IDs of
+replaced background files that still have to be deleted, and when the event was
+created and ended. PartyFrame's server creates
 the event's folder in the host's Drive, named after the event, using the
 permission the host gave at sign-in.</p>
+
+<h2>Event background</h2>
+<p>The host can choose a background image for an event. The app makes a smaller
+copy on the iPhone, without location, device details or the date, and uploads it
+straight to the event's folder in the host's Google Drive as "PartyFrame
+background.jpg". So that guests can see it, PartyFrame's server, with the host's
+permission, sets that one file to "anyone with the link can view"; unless the
+host opens the guest album, the folder and the guests' photos stay private.
+Guests' phones and browsers load the image directly from Google, which therefore
+sees their IP address as with any website; PartyFrame sends Google neither
+cookies nor the event's link for this. The image never passes through
+PartyFrame's server, which stores only the file's ID and a counter. Messaging
+apps may also load the image and show it with the event's name when the event's
+link is shared. The app and the App Clip keep a copy in temporary storage. When
+the host changes or removes the background, the server asks Google to delete the
+old file, and tries again on later days if that fails. Disconnecting Google
+doesn't delete the file or stop it being shared, so the event keeps working
+after you reconnect. Deleting your account deletes the background files and
+closes shared albums first; if Google can't be reached, the app tells you what to
+delete or unshare in Google Drive.</p>
+
+<h2>Guest album</h2>
+<p>If the host opens the album, the event's photo folder in the host's Google
+Drive becomes viewable by anyone with its link (view and download only). The app,
+the App Clip and the web page show that link to anyone who has the event's link
+or QR code; they open it at Google. The names of the files in the folder contain
+the names guests entered. The host can close the album at any time; the folder is
+then private again. PartyFrame's server stores only whether it is open, with the
+ID of the permission at Google that closing removes.</p>
 
 <h2>QR codes and Photos</h2>
 <p>The QR code is generated on the iPhone. If the host taps Save QR Code to Photos,
 the app asks for permission to <em>add</em> to the photo library and saves
-only the QR image; it never reads the library. Sharing and printing use the
+only the invitation card with the QR code (and the event's background, if there
+is one); it never reads the library. A background is chosen in the system photo
+picker, which gives the app only the chosen photo. Sharing and printing use the
 standard iOS share sheet and AirPrint.</p>
 
 <h2>Signing out</h2>
@@ -88,8 +125,11 @@ host's Drive. Folders and photos in Drive are not touched.</p>
 <p>Settings › Delete Account and All Data asks Google to revoke PartyFrame's
 access and permanently deletes the host and all their events from
 PartyFrame's server; the events' QR codes stop working. This can't be
-undone. Folders and photos in the host's Google Drive are not touched; the
-host can remove them in Google Drive. The database provider (Cloudflare)
+undone. Before that, while it still has access, the server deletes the events'
+background files and closes shared albums; if Google can't be reached or the
+connection has expired, the app first tells the host what to delete or unshare
+in Google Drive. Folders and photos in the host's Google Drive are not touched;
+the host can remove them in Google Drive. The database provider (Cloudflare)
 keeps a point-in-time recovery history of at most 30 days; after that,
 deleted data can't be recovered.</p>
 
@@ -148,6 +188,11 @@ below.</p>
   add-only permission) or <em>Discard</em>. Only then are they removed from
   the app's storage. While the host is only disconnected, the app also keeps
   trying to send them.</li>
+  <li><strong>Events you joined.</strong> The app remembers the events opened
+  from their links or QR codes (the event's identifier, name, date, whether it has ended, and when it
+  was joined), so they can be found again. This list is kept only on the guest's
+  iPhone, outside of backups; the App Clip and the app share it. Removing an
+  event from the list changes nothing anywhere else.</li>
   <li><strong>After upload.</strong> Photos are in the host's Google Drive,
   under the host's control and Google's privacy policy. A guest who wants a
   photo removed should ask the host.</li>
@@ -161,7 +206,8 @@ library: <em>Save to my Photos</em> opens the iOS share sheet, where the guest
 saves the photos themselves.</p>
 
 <h2>The web page</h2>
-<p>The web page uses no cookies, no analytics and no code from other companies.
+<p>The web page uses no cookies, no analytics and no code from other companies,
+and loads the event's background image from Google.
 It keeps on the phone, in the browser's storage for this site: the random
 identifier, the name and the chosen language (localStorage), and the photos
 waiting to be sent or reviewed with a count of sent photos (IndexedDB). A
