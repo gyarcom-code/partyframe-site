@@ -16,7 +16,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Draft, last updated 29 November 2026.
+<p class="updated">Draft, last updated 30 November 2026.
 Everything below describes the iPhone app, its App Clip, the guest web page
 and the server as built.
 Every sentence will be verified against the app before release.</p>
@@ -121,7 +121,7 @@ below.</p>
   their iPhone (in the iOS Keychain) and sent with each photo only to name the
   file in the host's Drive, as "date time — name.jpg". Without a name, the file
   is named "Guest-" plus four characters derived from the random identifier
-  below. The server doesn't store the name.</li>
+  below and the event, so they differ from event to event. The server doesn't store the name.</li>
   <li><strong>Random identifier.</strong> The app creates a random identifier
   on the guest's iPhone and keeps it in the Keychain. It isn't linked to the
   guest's identity or any account. The server stores only a one-way hash of
@@ -165,9 +165,11 @@ identifier, the name and the chosen language (localStorage), and the photos
 waiting to be sent or reviewed with a count of sent photos (IndexedDB). A
 photo is deleted there as soon as it has been sent and reported to the server. The page
 re-creates each photo as a new JPEG before sending, which removes all embedded
-data, including location, device details and the original date; the date and
-time in the file name come from the browser. Photos that can't be sent can be
-downloaded or discarded. The browser uploads each photo directly to Google and
+data, including location, device details and the original date. For the file
+name only, it reads the date and time the photo was taken from the original
+file, or uses the file's own date if there is none. Photos that can't be sent can be
+downloaded or discarded; if Google already has a photo by then, the page says
+so. The browser uploads each photo directly to Google and
 doesn't send the event's link to Google. Clearing the browser's data for this
 site removes everything listed here.</p>
 
