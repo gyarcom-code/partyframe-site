@@ -1,20 +1,40 @@
+/* Brand "A — Warm film" (CLAUDE.md, "Design system"). Fonts: SIL OFL, licences in fonts/. */
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url("fonts/bricolage-grotesque-800-latin.v1.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url("fonts/bricolage-grotesque-800-latin-ext.v1.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-500-latin.v1.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-500-latin-ext.v1.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-500-cyrillic.v1.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-mono-600-latin.v1.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-mono-600-latin-ext.v1.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-mono-600-cyrillic.v1.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 :root {
-  --bg: #FBF6EA;
-  --ink: #171C26;
-  --muted: #5A6070;
-  --rule: #DED5C0;
-  --accent: #B8791A;
-  --card: #FFFFFF;
+  --ground: #F3EBDD;
+  --surface: #FFFFFF;
+  --ink: #2A211B;
+  --ink-secondary: #5A4636;
+  --separator: #E0D2BA;
+  --accent: #D9581F;
+  --accent-strong: #B34A1C;
+  --on-accent-strong: #FFFFFF;
+  --mustard: #E3B04B;
+  --plaque: rgba(243, 235, 221, .86);
+  --scrim: rgba(243, 235, 221, .8);
+  --danger: #FF3B30;
 }
-
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14171F;
-    --ink: #EDE7DA;
-    --muted: #9AA0AE;
-    --rule: #2C313D;
-    --accent: #E3A93C;
-    --card: #1B1F29;
+    --ground: #17120F;
+    --surface: #241C17;
+    --ink: #F3EBDD;
+    --ink-secondary: #CDBFA8;
+    --separator: #3A2E25;
+    --accent: #E2672E;
+    --accent-strong: #D9581F;
+    --on-accent-strong: #17120F;
+    --mustard: #E3B04B;
+    --plaque: rgba(23, 18, 15, .78);
+    --scrim: rgba(23, 18, 15, .8);
+    --danger: #FF453A;
   }
 }
 
@@ -22,9 +42,9 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--ground);
   color: var(--ink);
-  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 16px/1.65 system-ui, -apple-system, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -35,14 +55,14 @@ body {
 }
 
 header {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--separator);
   padding-bottom: 1.5rem;
   margin-bottom: 2.5rem;
 }
 
 .name {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font: 800 1.5rem/1.3 "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--accent-strong);
   letter-spacing: -0.02em;
   margin: 0;
 }
@@ -50,26 +70,25 @@ header {
 .name a { color: inherit; text-decoration: none; }
 
 .tag {
-  color: var(--muted);
+  color: var(--ink-secondary);
   margin: 0.35rem 0 0;
   font-size: 0.95rem;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font: 800 1.85rem/1.2 "Bricolage Grotesque", system-ui, sans-serif;
   letter-spacing: -0.02em;
   margin: 0 0 0.4rem;
-  line-height: 1.25;
 }
 
 h2 {
-  font-size: 1.1rem;
+  font: 800 1.2rem/1.3 "Bricolage Grotesque", system-ui, sans-serif;
   margin: 2.5rem 0 0.6rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .updated {
-  color: var(--muted);
+  color: var(--ink-secondary);
   font-size: 0.9rem;
   margin: 0 0 2rem;
 }
@@ -78,16 +97,17 @@ p, li { margin: 0 0 0.85rem; }
 ul { padding-left: 1.25rem; }
 li { margin-bottom: 0.5rem; }
 
-a { color: var(--accent); }
+/* Ink text with an accent underline: the accent itself is too light for small text. */
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 2px; }
 
 strong { font-weight: 650; }
 
 .lede {
   font-size: 1.1rem;
-  background: var(--card);
+  background: var(--surface);
   border-left: 3px solid var(--accent);
   padding: 1rem 1.25rem;
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 16px 16px 0;
   margin: 0 0 2rem;
 }
 
@@ -96,18 +116,18 @@ strong { font-weight: 650; }
 footer {
   margin-top: 4rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
+  border-top: 1px solid var(--separator);
+  color: var(--ink-secondary);
   font-size: 0.9rem;
 }
 
-footer a { color: var(--muted); }
+footer a { color: var(--ink-secondary); }
 
 nav a {
-  color: var(--muted);
+  color: var(--ink-secondary);
   text-decoration: none;
   margin-right: 1.25rem;
   font-size: 0.95rem;
 }
 
-nav a:hover { color: var(--accent); }
+nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
