@@ -18,7 +18,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Draft, last updated 30 November 2026.
+<p class="updated">Draft, last updated 1 December 2026.
 Everything below describes the iPhone app, its App Clip, the guest web page
 and the server as built.
 Every sentence will be verified against the app before release.</p>
@@ -109,8 +109,11 @@ picker, which gives the app only the chosen photo. Sharing and printing use the
 standard iOS share sheet and AirPrint.</p>
 
 <h2>Signing out</h2>
-<p>Settings › Sign Out removes the sign-in from the iPhone only. Nothing on
-PartyFrame's server or in Google Drive changes.</p>
+<p>Settings › Sign Out removes the sign-in from this iPhone and asks PartyFrame's
+server to end that one session. For this the server keeps a one-way hash of the
+session until it would have expired, at most 30 days. If the server can't be
+reached, the iPhone is signed out all the same. Other devices stay signed in,
+guests can still send photos, and nothing in Google Drive changes.</p>
 
 <h2>Disconnecting Google</h2>
 <p>Settings › Disconnect Google asks Google to revoke PartyFrame's access and
