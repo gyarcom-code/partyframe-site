@@ -65,7 +65,8 @@ does not log tokens, request contents or photos.</p>
 <p>For each event the server stores a random event identifier (the value in
 the QR code), the event name and date the host enters, whether guests review
 photos before sending, the ID of the event's
-Drive folder, the ID of the background image's file and a counter, whether the
+Drive folder, the ID of the background image's file, a counter and whether its sharing was
+checked, whether the
 guest album is open with the ID of the permission that opens it, the IDs of
 replaced background files that still have to be deleted, and when the event was
 created and ended. PartyFrame's server creates
@@ -83,14 +84,16 @@ unshare in Google Drive.</p>
 <h2>Event background</h2>
 <p>The host can choose a background image for an event. The app makes a smaller
 copy on the iPhone, without location, device details or the date, and uploads it
-straight to the event's folder in the host's Google Drive as "PartyFrame
-background.jpg". So that guests can see it, PartyFrame's server, with the host's
-permission, sets that one file to "anyone with the link can view"; unless the
-host opens the guest album, the folder and the guests' photos stay private.
+straight to a separate private folder in the host's Google Drive ("PartyFrame —
+Backgrounds"), outside the event's photo folder. So that guests can see it, PartyFrame's server, with the host's
+permission, sets that one file to "anyone with the link can view", always and
+independently of the guest album; that folder stays private, and the event's
+folder and the guests' photos do too, unless the host opens the guest album.
 Guests' phones and browsers load the image directly from Google, which therefore
 sees their IP address as with any website; PartyFrame sends Google neither
 cookies nor the event's link for this. The image never passes through
-PartyFrame's server, which stores only the file's ID and a counter. Messaging
+PartyFrame's server, which stores only the file's ID, a counter, whether its
+sharing was checked, and the ID of the folder for backgrounds. Messaging
 apps may also load the image and show it with the event's name when the event's
 link is shared. The app and the App Clip keep a copy in temporary storage. When
 the host changes or removes the background, the server asks Google to delete the
