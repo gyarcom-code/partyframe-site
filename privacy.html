@@ -19,7 +19,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Draft, last updated 1 December 2026.
+<p class="updated">Draft, last updated 2 December 2026.
 Everything below describes the iPhone app, its App Clip, the guest web page
 and the server as built.
 Every sentence will be verified against the app before release.</p>
@@ -69,9 +69,22 @@ Drive folder, the ID of the background image's file, a counter and whether its s
 checked, whether the
 guest album is open with the ID of the permission that opens it, the IDs of
 replaced background files that still have to be deleted, and when the event was
-created and ended. PartyFrame's server creates
-the event's folder in the host's Drive, named after the event, using the
-permission the host gave at sign-in.</p>
+created and ended. Using the permission the host gave at sign-in, PartyFrame's
+server creates one private folder "PartyFrame" in the host's Drive and, inside it,
+a folder for each event ("PF_" and the event's name) and a folder "Backgrounds".
+The "PartyFrame" and "Backgrounds" folders are never shared. Folders of events
+created before this layout are moved into "PartyFrame" and renamed, without
+changing what they contain or who can see them.</p>
+
+<h2>Space on the host's Google Drive</h2>
+<p>To show the host how much space is left ("about N photos") and to warn when it
+runs low, the server asks Google for the host's storage limit and usage. These
+numbers are shown only to the host, kept in the server's memory for at most ten
+minutes and never stored. When Google refuses a new photo because the host's Drive
+is full, the server stores only when that happened, tells guests that the host's
+Drive is full instead of asking Google again for up to 30 minutes, and clears it as
+soon as Google accepts something again. The estimate uses the sizes of the host's
+recent photos that the server already keeps.</p>
 
 <h2>Deleting an event</h2>
 <p>When the host deletes an event, PartyFrame's server asks Google to delete its
@@ -84,8 +97,8 @@ unshare in Google Drive.</p>
 <h2>Event background</h2>
 <p>The host can choose a background image for an event. The app makes a smaller
 copy on the iPhone, without location, device details or the date, and uploads it
-straight to a separate private folder in the host's Google Drive ("PartyFrame —
-Backgrounds"), outside the event's photo folder. So that guests can see it, PartyFrame's server, with the host's
+straight to the private "Backgrounds" folder inside the "PartyFrame" folder in the
+host's Google Drive, outside the event's photo folder. So that guests can see it, PartyFrame's server, with the host's
 permission, sets that one file to "anyone with the link can view", always and
 independently of the guest album; that folder stays private, and the event's
 folder and the guests' photos do too, unless the host opens the guest album.
@@ -93,7 +106,8 @@ Guests' phones and browsers load the image directly from Google, which therefore
 sees their IP address as with any website; PartyFrame sends Google neither
 cookies nor the event's link for this. The image never passes through
 PartyFrame's server, which stores only the file's ID, a counter, whether its
-sharing was checked, and the ID of the folder for backgrounds. Messaging
+sharing was checked, and the IDs of the "PartyFrame" and "Backgrounds" folders.
+Messaging
 apps may also load the image and show it with the event's name when the event's
 link is shared. The app and the App Clip keep a copy in temporary storage. When
 the host changes or removes the background, the server asks Google to delete the
