@@ -19,7 +19,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Draft, last updated 2 December 2026.
+<p class="updated">Draft, last updated 2 December 2026 (guests list, shot limit, photo format).
 Everything below describes the iPhone app, its App Clip, the guest web page
 and the server as built.
 Every sentence will be verified against the app before release.</p>
@@ -30,8 +30,10 @@ Every sentence will be verified against the app before release.</p>
   can the photos while the host keeps the guest album open).
   PartyFrame's server never receives or stores a photo. It stores only what it
   needs to run events: the host's Google account ID, an encrypted Google
-  token, each event's name, date and Drive folder, and a small record per
-  guest photo (no photo, no name).</p>
+  token, each event's name, date, settings and Drive folder, a small record per
+  guest photo (no photo), and for each guest who sent photos the name they
+  last entered, how many photos they sent and when, and whether the host removed
+  them.</p>
 </div>
 
 <h2>Signing in with Google (hosts)</h2>
@@ -63,7 +65,9 @@ does not log tokens, request contents or photos.</p>
 
 <h2>Events</h2>
 <p>For each event the server stores a random event identifier (the value in
-the QR code), the event name and date the host enters, whether guests review
+the QR code), the event name and date the host enters, how many photos each
+guest may take (36 by default, or no limit), whether photos are optimized or kept
+in their original format, whether guests review
 photos before sending, the ID of the event's
 Drive folder, the ID of the background image's file, a counter and whether its sharing was
 checked, whether the
@@ -172,11 +176,21 @@ below.</p>
   <li><strong>Camera.</strong> The app asks for camera access only to take
   photos for the event. It doesn't use the microphone or the guest's
   location.</li>
-  <li><strong>What is removed from each photo.</strong> Before a photo leaves
-  the iPhone, the app turns it into a JPEG (at most 4032 pixels on the long
-  side) and removes the location (GPS) and the device details (make, model,
-  lens, serial numbers, maker notes). Only the date and time the photo was
-  taken are kept.</li>
+  <li><strong>What is removed from each photo.</strong> The host chooses for
+  each event how photos are saved. With <em>Optimize photos</em> on (the
+  default), the app turns each photo into a JPEG of at most 4032 pixels on the
+  long side. With it off, the photo keeps its own format and full resolution
+  (HEIC on most iPhones); the image itself isn't re-encoded where iOS allows it.
+  In both cases, before a photo leaves the iPhone, the app removes the location
+  (GPS) and the device details (make, model, software, lens, serial numbers,
+  owner, maker notes, XMP and IPTC data). Only the date and time the photo was
+  taken, its time zone offset and its orientation are kept. RAW files are never
+  sent as they are.</li>
+  <li><strong>Shot limit.</strong> The host can limit how many photos each
+  guest takes for the event (36 by default; the host can change it or turn it
+  off). The app and the web page count the photos sent, waiting and under
+  review; a photo deleted in review doesn't count. The server counts the upload
+  records of the guest's random identifier (below) for the event.</li>
   <li><strong>Review before sending.</strong> The host chooses for each event
   whether guests check photos first (on by default). If so, a photo stays on
   the guest's phone until they tap Send; Delete removes it and nothing is
@@ -192,15 +206,30 @@ below.</p>
   their iPhone (in the iOS Keychain) and sent with each photo only to name the
   file in the host's Drive, as "date time — name.jpg". Without a name, the file
   is named "Guest-" plus four characters derived from the random identifier
-  below and the event, so they differ from event to event. The server doesn't store the name.</li>
+  below and the event, so they differ from event to event. The server keeps the
+  name sent with a photo until Google confirms that photo, and then only the
+  latest name per guest and event, for the host's guests list.</li>
+  <li><strong>Guests list.</strong> Once a phone has sent at least one photo
+  to an event (opening the event isn't enough), the server keeps one record
+  for it in that event: a random guest ID (not the phone's identifier), the
+  "Guest-" tag above, the latest name, how many photos it sent, the times of
+  its first and latest photo, and, if the host removed the guest, when. The host
+  sees this list in the app and can remove a guest, who then can't send more
+  photos to that event, or restore them. Photos already sent stay in the
+  host's Drive. A removed guest who comes back on another phone or browser
+  counts as a new guest. The list is deleted with the event or the host's
+  account.</li>
   <li><strong>Random identifier.</strong> The app creates a random identifier
   on the guest's iPhone and keeps it in the Keychain. It isn't linked to the
   guest's identity or any account. The server stores only a one-way hash of
   it, different for each event, so the same phone can't be matched across
-  events.</li>
+  events. The app and the web page also send the identifier when they open an
+  event, so the server can answer how many shots this phone has used and whether
+  the host removed it; nothing is stored for that.</li>
   <li><strong>Upload records.</strong> For each photo the server stores the
   event it belongs to, a random upload ID chosen by the app, that hash, the
-  time, the photo's size in bytes, and whether the upload was confirmed.
+  time, the photo's size in bytes, whether it was sent in its original format,
+  and whether the upload was confirmed.
   Before counting a photo, the server asks Google whether the uploaded file
   exists in the event's folder, using only the file's ID, its folder and its
   size — never the photo itself. The file ID is not stored. These records let the host
@@ -210,8 +239,8 @@ below.</p>
   for the limits are deleted after two days. A short per-minute limit per IP
   address is counted in memory by Cloudflare and not stored.</li>
   <li><strong>Photos that can't be sent.</strong> After the host ends an
-  event, or while the host is disconnected from Google, the app can't add
-  photos to it. Photos still waiting on the guest's iPhone are never deleted
+  event or removes the guest, while the host is disconnected from Google, or
+  once the guest's shots are used up, the app can't add photos to it. Photos still waiting on the guest's iPhone are never deleted
   without asking: the app shows how many couldn't be sent and offers
   <em>Save to my Photos</em> (into the guest's own photo library, with the
   add-only permission) or <em>Discard</em>. Only then are they removed from
@@ -240,11 +269,15 @@ and loads the event's background image from Google.
 It keeps on the phone, in the browser's storage for this site: the random
 identifier, the name and the chosen language (localStorage), and the photos
 waiting to be sent or reviewed with a count of sent photos (IndexedDB). A
-photo is deleted there as soon as it has been sent and reported to the server. The page
-re-creates each photo as a new JPEG before sending, which removes all embedded
-data, including location, device details and the original date. For the file
-name only, it reads the date and time the photo was taken from the original
-file, or uses the file's own date if there is none. Photos that can't be sent can be
+photo is deleted there as soon as it has been sent and reported to the server. With
+<em>Optimize photos</em> on, the page re-creates each photo as a new JPEG before
+sending, which removes all embedded data, including location, device details
+and the original date; for the file name only, it reads the date and time the
+photo was taken from the original file, or uses the file's own date if there is
+none. With it off, a JPEG, HEIC, PNG or WebP photo keeps its format and image
+data: the page removes the embedded metadata (Exif, XMP, IPTC, text chunks) and
+adds back only the orientation and the date and time the photo was taken; any
+other format becomes a JPEG as above. Photos that can't be sent can be
 downloaded or discarded; if Google already has a photo by then, the page says
 so. The browser uploads each photo directly to Google and
 doesn't send the event's link to Google. Clearing the browser's data for this
