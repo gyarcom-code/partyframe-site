@@ -19,7 +19,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Draft, last updated 2 December 2026 (guests list, shot limit, photo format).
+<p class="updated">Draft, last updated 3 December 2026 (album opens automatically, getting the app).
 Everything below describes the iPhone app, its App Clip, the guest web page
 and the server as built.
 Every sentence will be verified against the app before release.</p>
@@ -71,7 +71,8 @@ in their original format, whether guests review
 photos before sending, the ID of the event's
 Drive folder, the ID of the background image's file, a counter and whether its sharing was
 checked, whether the
-guest album is open with the ID of the permission that opens it, the IDs of
+guest album is open with the ID of the permission that opens it, when the album
+should open automatically (and, if it couldn't, why), the IDs of
 replaced background files that still have to be deleted, and when the event was
 created and ended. Using the permission the host gave at sign-in, PartyFrame's
 server creates one private folder "PartyFrame" in the host's Drive and, inside it,
@@ -129,6 +130,12 @@ or QR code; they open it at Google. The names of the files in the folder contain
 the names guests entered. The host can close the album at any time; the folder is
 then private again. PartyFrame's server stores only whether it is open, with the
 ID of the permission at Google that closing removes.</p>
+<p>The host can also choose a time when the album opens by itself. The server
+stores that time and, once it has passed, opens the album exactly as the host
+would, then forgets the time; if Google refuses, it keeps only the reason, which
+the host sees in the app. Until then the app, the App Clip and the web page show
+guests when the photos will be available. Opening or closing the album by hand
+cancels the timer.</p>
 
 <h2>QR codes and Photos</h2>
 <p>The QR code is generated on the iPhone. If the host taps Save QR Code to Photos,
@@ -262,6 +269,12 @@ the random identifier in the iOS Keychain and waiting photos in its own
 storage. It uploads only while it is open. It has no access to the photo
 library: <em>Save to my Photos</em> opens the iOS share sheet, where the guest
 saves the photos themselves.</p>
+<p>After a guest's first photo is sent, the App Clip offers the full app once per
+event, with Apple's App Store banner and a "Get PartyFrame" button. The App Store
+part is shown by iOS; PartyFrame learns nothing about whether the guest looked at
+it or installed the app. To show it only once, the App Clip remembers on the
+iPhone the identifiers of the last 200 events it was shown for; nothing is sent
+to PartyFrame's server.</p>
 
 <h2>The web page</h2>
 <p>The web page uses no cookies, no analytics and no code from other companies,
@@ -282,6 +295,10 @@ downloaded or discarded; if Google already has a photo by then, the page says
 so. The browser uploads each photo directly to Google and
 doesn't send the event's link to Google. Clearing the browser's data for this
 site removes everything listed here.</p>
+<p>On an iPhone or iPad, Safari may show its own App Store banner for PartyFrame
+at the top of the page, and once the app is in the App Store the page shows a
+link to it after the first photo is sent. Both open Apple's App Store; the page
+records nothing about them.</p>
 
 <h2>Settings on the iPhone</h2>
 <p>The app's language and appearance choices (Settings › Language,
