@@ -19,7 +19,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Draft, last updated 3 December 2026 (album opens automatically, getting the app).
+<p class="updated">Draft, last updated 5 December 2026 (short videos with sound, microphone).
 Everything below describes the iPhone app, its App Clip, the guest web page
 and the server as built.
 Every sentence will be verified against the app before release.</p>
@@ -181,8 +181,19 @@ browser. What follows applies to all three; the differences are listed
 below.</p>
 <ul>
   <li><strong>Camera.</strong> The app asks for camera access only to take
-  photos for the event. It doesn't use the microphone or the guest's
-  location.</li>
+  photos and short videos for the event. It never uses the guest's location.</li>
+  <li><strong>Videos and the microphone.</strong> If the host allows videos for
+  an event (off by default), guests can record short videos with sound: at most
+  the length and number per guest the host chose. The app asks for the microphone
+  only the first time a guest switches to Video, and records sound only while a
+  video is being recorded. If the guest doesn't allow the microphone, videos are
+  recorded without sound. Videos go the same way as photos: from the guest's phone
+  straight to the host's Google Drive, never through or onto PartyFrame's server.
+  With <em>Optimize photos</em> on, the app makes an MP4 (H.264, at most 1920 pixels
+  on the long side); with it off, the iPhone's own recording is sent at its own
+  resolution. In both cases the location, device make and model, software and any
+  other embedded data are removed; only the date and time of recording and the
+  orientation are kept.</li>
   <li><strong>What is removed from each photo.</strong> The host chooses for
   each event how photos are saved. With <em>Optimize photos</em> on (the
   default), the app turns each photo into a JPEG of at most 4032 pixels on the
@@ -233,10 +244,11 @@ below.</p>
   events. The app and the web page also send the identifier when they open an
   event, so the server can answer how many shots this phone has used and whether
   the host removed it; nothing is stored for that.</li>
-  <li><strong>Upload records.</strong> For each photo the server stores the
+  <li><strong>Upload records.</strong> For each photo or video the server stores the
   event it belongs to, a random upload ID chosen by the app, that hash, the
-  time, the photo's size in bytes, whether it was sent in its original format,
-  and whether the upload was confirmed.
+  time, the file's size in bytes, whether it is a photo or a video, whether it
+  was sent in its original format, and whether the upload was confirmed. The
+  guests list counts photos and videos separately.
   Before counting a photo, the server asks Google whether the uploaded file
   exists in the event's folder, using only the file's ID, its folder and its
   size — never the photo itself. The file ID is not stored. These records let the host
@@ -281,7 +293,7 @@ to PartyFrame's server.</p>
 and loads the event's background image from Google.
 It keeps on the phone, in the browser's storage for this site: the random
 identifier, the name and the chosen language (localStorage), and the photos
-waiting to be sent or reviewed with a count of sent photos (IndexedDB). A
+waiting to be sent or reviewed with a count of sent photos and videos (IndexedDB). A
 photo is deleted there as soon as it has been sent and reported to the server. With
 <em>Optimize photos</em> on, the page re-creates each photo as a new JPEG before
 sending, which removes all embedded data, including location, device details
@@ -292,7 +304,10 @@ data: the page removes the embedded metadata (Exif, XMP, IPTC, text chunks) and
 adds back only the orientation and the date and time the photo was taken; any
 other format becomes a JPEG as above. Photos that can't be sent can be
 downloaded or discarded; if Google already has a photo by then, the page says
-so. The browser uploads each photo directly to Google and
+so. If the host allows videos, the page can record them with the browser's camera
+and microphone (the browser asks for both; without the microphone it records
+without sound). The page doesn't edit the browser's recording; it may name the browser
+that made it, but browsers add no location or device details. The browser uploads each photo and video directly to Google and
 doesn't send the event's link to Google. Clearing the browser's data for this
 site removes everything listed here.</p>
 <p>On an iPhone or iPad, Safari may show its own App Store banner for PartyFrame
