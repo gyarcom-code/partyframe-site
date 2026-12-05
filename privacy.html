@@ -19,7 +19,8 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Draft, last updated 5 December 2026 (short videos with sound, microphone).
+<p class="updated">Draft, last updated 6 December 2026 (event packs and PartyFrame Pro,
+bought through Apple).
 Everything below describes the iPhone app, its App Clip, the guest web page
 and the server as built.
 Every sentence will be verified against the app before release.</p>
@@ -33,7 +34,8 @@ Every sentence will be verified against the app before release.</p>
   token, each event's name, date, settings and Drive folder, a small record per
   guest photo (no photo), and for each guest who sent photos the name they
   last entered, how many photos they sent and when, and whether the host removed
-  them.</p>
+  them. For hosts who buy an event pack or PartyFrame Pro, it also keeps
+  Apple's purchase records (never payment details).</p>
 </div>
 
 <h2>Signing in with Google (hosts)</h2>
@@ -136,6 +138,40 @@ would, then forgets the time; if Google refuses, it keeps only the reason, which
 the host sees in the app. Until then the app, the App Clip and the web page show
 guests when the photos will be available. Opening or closing the album by hand
 cancels the timer.</p>
+
+<h2>Event packs and PartyFrame Pro (hosts)</h2>
+<p>A free event takes 10 guests. Hosts can buy a pack for one event (S, M or L)
+or subscribe to PartyFrame Pro in the iPhone app. <strong>Every purchase goes
+through Apple's App Store.</strong> PartyFrame never sees the host's card,
+payment details, name or Apple Account; Apple handles payment, refunds and
+cancelling a subscription. Events that existed before packs were introduced
+keep taking unlimited guests.</p>
+<p>So that a purchase reaches the right host and event, PartyFrame's server
+gives each host a random purchase token (a code that means nothing outside
+PartyFrame). The app hands it to Apple with every purchase, and Apple includes
+it in the signed purchase record the app then sends to the server. The server
+checks Apple's signature and stores, for each purchase: Apple's transaction
+numbers, which product it was, the event it was for, the date, the end of the
+subscription period, whether it was a test (Sandbox) purchase, and the date of
+a refund or revoke. For each host it stores whether Pro is active, until when,
+and whether it renews; for each event, its pack and whether it was created
+while Pro was active.</p>
+<p>Apple also tells the server directly when a subscription renews, ends or a
+purchase is refunded (App Store Server Notifications); the server keeps the
+same fields as above and logs only the kind of notice. Until the server has
+confirmed a purchase, the app keeps a small file on the iPhone noting which
+event it was for, so a purchase is never lost while offline.</p>
+<p>Guests never pay and never see prices. When an event is full, the server
+notes that a new guest's device (as the same per-event code described under
+"Guests and their photos", never the device ID itself) is waiting, so the host
+can see how many guests wait; the guest's photos stay on their phone and are
+sent once the host upgrades the event. That note is removed when the guest
+can send, and with the event.</p>
+<p>Deleting an event keeps its purchase records with the host's account;
+deleting the account removes them from PartyFrame's server. Apple keeps its
+own purchase history. <strong>Deleting the account does not cancel a
+subscription:</strong> cancel it in iPhone Settings › Apple Account ›
+Subscriptions.</p>
 
 <h2>QR codes and Photos</h2>
 <p>The QR code is generated on the iPhone. If the host taps Save QR Code to Photos,
@@ -325,6 +361,7 @@ the server.</p>
   <li>No analytics, no telemetry, no crash reporting services.</li>
   <li>No advertising, no advertising identifiers, no tracking of any kind.</li>
   <li>No copies of photos on PartyFrame's server.</li>
+  <li>No payment details: purchases are handled entirely by Apple.</li>
   <li>No access to the rest of the host's Google Drive.</li>
 </ul>
 
